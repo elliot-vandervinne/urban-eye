@@ -8,13 +8,14 @@ const Fiche = ({ capture }) => {
   return (
     <ScrollView style={styles.ecran} contentContainerStyle={styles.contenu}>
       <View style={styles.cadre}>
-        <Image source={capture.image} style={styles.image} />
+        <Image source={capture.photo} style={styles.image} />
       </View>
       <View style={styles.texte}>
         <Pastille categorie={capture.categorie} />
         <Text style={styles.titre}>{capture.titre}</Text>
         <Text style={styles.infos}>{capture.lieu}</Text>
         <Text style={styles.infos}>{capture.date}</Text>
+        <Text style={styles.infos}>Par {capture.auteur}</Text>
       </View>
     </ScrollView>
   );

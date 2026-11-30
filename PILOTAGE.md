@@ -55,3 +55,38 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 - Pourquoi les imports passent de './src/' à '../src/' dans app/index.js, puis à '../../src/' dans app/capture/[id].js.
 - À quoi sert asChild sur le Link de la carte.
 - Pourquoi on compare String(c.id) === String(id) et pas c.id === id.
+
+## Lundi 30 novembre 2026 - Jalon 3 : de vraies données (rattrapage de la séance 17 d'AMM)
+
+### Ce que mon application fait de plus qu'au début de la séance
+
+- La barre de navigation prend les couleurs de theme.js ; la grille n'a pas de barre (EnTete suffit).
+- La grille affiche les 24 photos de la classe, lues sur l'API d'Amorce par src/api.js.
+- Pendant l'attente, une roue ; si le serveur ne répond pas, un message et « Réessayer » ; le filtre WTF (vide) affiche « Aucune capture dans cette catégorie. ».
+- La fiche affiche la grande photo et l'auteur. captures.js et les images de démonstration sont supprimés.
+
+### L'API d'Amorce (exercice 2)
+
+- Adresse : https://api-amorce.techniques-graphiques.be/public/contributions?page=1 (items, total, pages).
+- Champs utiles : id, category, lat, lng, taken_at, note, thumb_url, photo_url, author_pseudo.
+- Ce qui manque : pas de nom de rue (le lieu devient les coordonnées), note presque toujours vide (« Sans titre »), date en AAAA-MM-JJ avec l'heure au lieu de JJ/MM/AAAA.
+
+### Ce que j'ai demandé à l'assistant
+
+(Le but que je lui ai donné, pas le texte mot pour mot.)
+
+- De lire la page de la séance 17 et de me guider exercice par exercice ; j'ai copié le code de la page moi-même.
+- De relire chaque fichier, de vérifier que l'application se construit, et de compléter ce journal.
+
+### Ce que j'ai corrigé ou refusé, et pourquoi
+
+- J'avais remplacé l'import de Filtres par celui d'api au lieu d'ajouter une ligne : Filtres n'existait plus. L'assistant l'a remis.
+- J'avais confondu l'ordre de la liste (plus récentes d'abord) et l'ordre dans la date (taken_at : année-mois-jour).
+- Test de l'erreur : /faux à la fin de BASE donne « Le serveur a répondu 404 » et le bouton « Réessayer » ; retiré ensuite.
+
+### Ce que je ne sais pas encore expliquer
+
+- Pourquoi useEffect a [] dans la grille et [id] dans la fiche.
+- Ce que font async, await, try et catch dans charger().
+- La différence entre undefined et null pour la capture de la fiche.
+- Pourquoi l'image devient { uri: ... } dans traduire.
