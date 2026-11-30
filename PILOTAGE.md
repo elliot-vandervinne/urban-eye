@@ -90,3 +90,30 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 - Ce que font async, await, try et catch dans charger().
 - La différence entre undefined et null pour la capture de la fiche.
 - Pourquoi l'image devient { uri: ... } dans traduire.
+
+
+## Lundi 30 novembre 2026 - Jalon 5 : mon backend (rattrapage de la séance 16)
+
+### Le backend que j'ai choisi, et pourquoi
+
+- Choix : PHP et MySQL, en local avec XAMPP, puis en ligne sur mon sous-domaine.
+- Pourquoi : j'ai pris l'habitude de PHP et MySQL (l'API du musée à la séance 10), et je ne maîtrise pas Supabase (les règles d'accès de la séance 11).
+- Ce qui m'inquiète pour la suite (l'envoi des photos, au jalon 6) : rien de particulier pour l'instant.
+
+### Ce que j'ai demandé à l'assistant
+
+- De copier le kit dans htdocs et de créer identifiants.php à partir du modèle (valeurs XAMPP).
+- De prendre deux images JPEG de moins de 1 Mo sur mon PC, de les copier dans photos/ (elliot-1.jpg, elliot-2.jpg) et de corriger mes deux captures.
+- D'exporter ma table locale (base/captures-en-ligne.sql) pour l'importer en ligne avec mes 10 captures.
+- De tester mes routes en local, puis en ligne : https://elliot.techniques-graphiques.be/urban-eye-serveur/api/api.php répond 200, ?id=3 une capture, ?id=999 la 404, ?id=abc la 400, en JSON.
+- De faire l'envoi FTP à ma place : il a refusé, parce qu'il faut mon mot de passe. Je l'ai fait moi-même dans FileZilla.
+- De copier le serveur dans mon dépôt (dossier serveur/) et de vérifier que identifiants.php reste hors de Git.
+
+### Ce que j'ai corrigé ou refusé, et pourquoi
+
+- Mes deux captures étaient en double, et leur image (« Capture d'écran ... », sans extension) n'existait pas dans photos/ : un nom avec espaces et accents casse l'adresse. Nouveaux noms simples : elliot-1.jpg, elliot-2.jpg.
+- Ce sont des images provisoires (un schéma au bic, un dégradé) : à remplacer par de vraies photos de la ville.
+- Exercice 3 : j'avais renommé le commentaire de la liste sans coller le bloc de l'id, donc ?id=3 renvoyait toute la liste (le bloc doit venir avant la liste, qui répond et s'arrête).
+- Ensuite, la ligne $categorie = parametre('categorie') s'est retrouvée dans un commentaire : « Undefined variable $categorie » et une liste vide. L'assistant l'a remise sur sa propre ligne.
+- En ligne, j'avais créé urban-eye-serveur dans le dossier api/ du musée, et son identifiants.php avait encore les valeurs XAMPP (« Base de données injoignable »). J'ai remonté le dossier à la racine et copié l'identifiants.php du musée (mêmes valeurs o2switch), puis supprimé la copie de mon Bureau.
+- api.js : j'avais d'abord changé seulement BASE (le reste lisait encore Amorce), puis collé seulement la ligne BASE. J'ai recopié tout le bloc de la page et changé prenom en elliot.
