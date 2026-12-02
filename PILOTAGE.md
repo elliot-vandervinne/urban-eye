@@ -117,3 +117,33 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 - Ensuite, la ligne $categorie = parametre('categorie') s'est retrouvée dans un commentaire : « Undefined variable $categorie » et une liste vide. L'assistant l'a remise sur sa propre ligne.
 - En ligne, j'avais créé urban-eye-serveur dans le dossier api/ du musée, et son identifiants.php avait encore les valeurs XAMPP (« Base de données injoignable »). J'ai remonté le dossier à la racine et copié l'identifiants.php du musée (mêmes valeurs o2switch), puis supprimé la copie de mon Bureau.
 - api.js : j'avais d'abord changé seulement BASE (le reste lisait encore Amorce), puis collé seulement la ligne BASE. J'ai recopié tout le bloc de la page et changé prenom en elliot.
+
+
+## Mercredi 2 décembre 2026 - Jalon 4 : la photo et la position (rattrapage de la séance 18 d'AMM)
+
+### Ce que mon application fait de plus qu'au début de la séance
+
+- Un bouton « + » sur la grille ouvre l'écran « Nouvelle capture » (app/nouvelle.js, adresse /nouvelle).
+- L'écran explique pourquoi il veut l'appareil photo avant que le téléphone pose la question ; après un refus définitif, il propose d'ouvrir les réglages.
+- Le déclencheur prend la photo (quality 0.6), l'aperçu s'affiche, « Reprendre » revient à l'appareil.
+- La position est relevée après la photo par src/position.js : une roue, puis la latitude et la longitude ; un message si elle est refusée ou introuvable.
+- app.json : le nom « Urban Eye Elliot », et les phrases d'autorisation de l'appareil photo et de la position (pas de micro, pas de position permanente).
+- Refus testés sur mon téléphone en retirant les autorisations à Expo Go : sans appareil photo, l'explication et un bouton ; sans position, la photo et « Position non relevée ». Pas d'écran blanc, pas d'erreur rouge.
+
+### Ce que j'ai demandé à l'assistant
+
+(Le but que je lui ai donné, pas le texte mot pour mot.)
+
+- De lire la page de la séance 18 et de me guider exercice par exercice ; j'ai copié le code de la page moi-même.
+- De changer le nom de l'application et d'installer expo-camera et expo-location avec npx expo install.
+- De comprendre pourquoi Expo Go affichait « Something went wrong » au scan du QR code.
+
+### Ce que j'ai corrigé ou refusé, et pourquoi
+
+- « Something went wrong » dans Expo Go : mon code se construisait sans erreur, mais expo et expo-router n'avaient pas les versions attendues par le SDK (expo-doctor). L'assistant a lancé npx expo install --fix ; j'ai relancé avec npx expo start --clear et rescanné le QR code.
+
+### Ce que je ne sais pas encore expliquer
+
+- À quoi sert useRef, et pourquoi on écrit appareil.current.takePictureAsync().
+- Pourquoi le déclencheur est posé après CameraView et pas dedans.
+- La différence entre les états de la position : recherche, ok, refusee, erreur.

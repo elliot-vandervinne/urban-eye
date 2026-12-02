@@ -7,6 +7,7 @@ import { couleurs, espace, polices, tailles } from '../src/theme';
 import Carte from '../src/components/Carte';
 import EnTete from '../src/components/EnTete';
 import Filtres from '../src/components/Filtres';
+import { Link } from 'expo-router';
 
 export default function Grille() {
   // La catégorie choisie dans la barre des filtres : 'tout' au départ
@@ -84,6 +85,11 @@ export default function Grille() {
           }
           renderItem={({ item }) => <Carte capture={item} />}
         />
+        <Link href="/nouvelle" asChild>
+  <Pressable style={styles.plus} accessibilityLabel="Nouvelle capture">
+    <Text style={styles.textePlus}>+</Text>
+  </Pressable>
+</Link>
         <StatusBar style="dark" />
       </SafeAreaView>
     </SafeAreaProvider>
@@ -128,4 +134,22 @@ const styles = StyleSheet.create({
     fontFamily: polices.texteGras,
     fontSize: tailles.texte,
   },
+    plus: {
+    position: 'absolute',
+    right: espace.l,
+    bottom: espace.l,
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: couleurs.accent,
+  },
+  textePlus: {
+    color: couleurs.surface,
+    fontFamily: polices.texteGras,
+    fontSize: tailles.grand,
+    lineHeight: tailles.grand + 4,
+  },
 });
+
