@@ -183,3 +183,37 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 - Pourquoi la catégorie est vérifiée par une liste blanche (in_array) plutôt qu'en interdisant des valeurs.
 - Pourquoi une capture sans position est acceptée, mais pas une latitude de 99.
 - Pourquoi on lit le type de la photo avec finfo au lieu de croire « data:image/jpeg ».
+
+
+## Mercredi 2 décembre 2026 - Jalon 6 : envoyer une capture (rattrapage de la séance 19 d'AMM)
+
+### Ce que mon application fait de plus qu'au début de la séance
+
+- L'adresse du serveur et la clé sont dans .env (EXPO_PUBLIC_API_URL, EXPO_PUBLIC_CLE_API), que Git ignore ; api.js les lit par process.env.
+- Sous la photo et la position : un formulaire, avec titre, une catégorie parmi les quatre de theme.js et un lieu facultatif. « Envoyer » reste grisé tant que le titre ou la catégorie manque.
+- « Envoyer » envoie la capture et sa photo (base64, qualité 0,5) à mon serveur en ligne, avec la clé dans X-Cle : une roue dans le bouton, puis retour à la grille.
+- La grille se recharge à chaque retour (useFocusEffect) : la capture envoyée apparaît en tête, datée d'aujourd'hui.
+- En mode avion : un message au-dessus du bouton, le formulaire reste rempli ; sans le mode avion, le même bouton envoie la capture sans rien retaper.
+- SECURITE.md : le point 2 est coché (la clé de l'application dans .env).
+
+### Ce que j'ai demandé à l'assistant
+
+(Le but que je lui ai donné, pas le texte mot pour mot.)
+
+- De lire la page de la séance 19 et de me guider exercice par exercice ; j'ai copié le code de la page moi-même, et écrit ma clé dans .env moi-même.
+- De vérifier, sans afficher la clé, que .env est bien formé et ignoré par Git, et que l'application se construit.
+- De relire nouvelle.js, api.js et index.js après moi, de vérifier mes captures en ligne, et de compléter ce journal.
+
+### Ce que j'ai corrigé ou refusé, et pourquoi
+
+- J'avais créé .env sans ajouter la ligne .env dans .gitignore : git status montrait « ?? .env ». L'assistant l'a ajoutée avant tout commit, sinon ma clé serait partie sur GitHub.
+- api.js : je ne savais pas quelles lignes remplacer ; seules l'ancienne ligne BASE et son commentaire changent.
+- index.js : j'avais collé le nouveau charger sans reessayer ni useFocusEffect (la grille aurait tourné à l'infini), puis écrit « ressayer » et « reesayer » au lieu de « reessayer ». La construction ne voit pas ces fautes : l'application aurait planté au premier « Réessayer ».
+- Mes captures de test (Pc, Pc2, Mon premier envoi) sont en ligne ; Pc et Pc2 portent la position exacte où je les ai prises, et l'API est publique : à supprimer avant la remise, et les vraies captures se prennent dehors.
+
+### Ce que je ne sais pas encore expliquer
+
+- À quoi servent value et onChangeText ensemble, et ce qui se passerait sans onChangeText.
+- Pourquoi useEffect avec [] ne recharge pas la grille au retour, et useFocusEffect oui.
+- Pourquoi useCallback est obligatoire autour de la fonction de useFocusEffect.
+- Pourquoi la clé n'est pas un vrai secret, même dans .env (le préfixe EXPO_PUBLIC_).

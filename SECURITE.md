@@ -10,7 +10,7 @@ ou une commande et la réponse obtenue. Un point coché sans preuve ne compte pa
 | # | Point | Coché | Preuve |
 |---|---|---|---|
 | 1 | Le mot de passe de la base n'est pas dans le dépôt, ni dans son historique | [x] | `serveur/api/.gitignore`, ligne 2 : `identifiants.php` ; `git log --all -p` : une seule ligne `mot_de_passe = '`, celle du modèle (`''`) |
-| 2 | La clé d'écriture n'est pas dans le dépôt | [ ] | `identifiants.php` ignoré par Git ; la clé apparaît 0 fois dans `git log --all -p`. À cocher après AMM 19 (la clé de l'application dans `.env`) |
+| 2 | La clé d'écriture n'est pas dans le dépôt | [x] | Serveur : `identifiants.php` ignoré par Git. Application : la clé est dans `.env`, ignoré par `.gitignore` ligne 34 (`git check-ignore -v .env` : `.gitignore:34:.env`), et lue par `src/api.js` ligne 11 (`process.env.EXPO_PUBLIC_CLE_API`). La clé apparaît 0 fois dans `git log --all -p` |
 | 3 | Toute requête qui contient une donnée reçue est préparée | [x] | `api.php`, lignes 178 (INSERT), 198, 215 et 236 : `$pdo->prepare` avec des marqueurs (`:titre`, `:id`, `:categorie`) |
 | 4 | Ce qui entre est contrôlé : titre, catégorie (liste blanche), position | [x] | `api.php`, lignes 122 (titre), 126 (catégorie, `in_array`) et 139 (position) ; tests 3, 4 et 6 en local : 422 |
 | 5 | L'écriture exige la clé | [x] | `api.php`, lignes 86 (clé du modèle refusée) et 90 (`hash_equals`) ; `curl` sans `X-Cle` : 401 |
