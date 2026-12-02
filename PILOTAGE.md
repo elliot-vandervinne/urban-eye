@@ -147,3 +147,39 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 - À quoi sert useRef, et pourquoi on écrit appareil.current.takePictureAsync().
 - Pourquoi le déclencheur est posé après CameraView et pas dedans.
 - La différence entre les états de la position : recherche, ok, refusee, erreur.
+
+
+## Mercredi 2 décembre 2026 - Jalon 6, côté serveur : recevoir une capture (rattrapage de la séance 17)
+
+### Ce que mon serveur fait de plus qu'au début de la séance
+
+- api.php accepte POST : une capture en JSON, photo comprise (en base64), avec la clé dans l'en-tête X-Cle.
+- Sans clé ou avec une mauvaise : 401. Pas de titre, catégorie inconnue ou latitude 99 : 422. Une « photo » qui n'est pas une image : 415. Un corps qui n'est pas du JSON : 400. PUT : 405.
+- Une capture valide : 201, la capture créée en réponse, signée Elliot, avec la date du jour ; sans position, elle est acceptée (lat et lng à null).
+- La photo est enregistrée dans photos/ sous un nom tiré au hasard (ex. 6b37eb3d58cc5af8.jpg) ; photos/.htaccess y interdit tout programme (403).
+- En ligne : le test 7 a donné 201, « Mon premier envoi » est en tête de la liste et s'ouvre dans l'application avec sa photo. identifiants.php en ligne donne une page blanche.
+- SECURITE.md à la racine du dépôt : 9 points sur 10 cochés, chacun avec sa preuve.
+
+### Ce que j'ai demandé à l'assistant
+
+(Le but que je lui ai donné, pas le texte mot pour mot.)
+
+- De lire la page de la séance 17 et de me guider exercice par exercice ; j'ai copié le code de la page moi-même, et choisi ma clé sans la lui donner.
+- De dézipper le kit et de lancer les tests de refus en local (il lit la clé dans le fichier sans l'afficher).
+- De vérifier la mise en ligne sans la clé (OPTIONS, photos/, identifiants.php, test 1 sans clé).
+- De rassembler les preuves de SECURITE.md, puis de copier le serveur dans serveur/ et de compléter ce journal.
+
+### Ce que j'ai corrigé ou refusé, et pourquoi
+
+- $auteur valait encore 'prenom' dans identifiants.php : corrigé en Elliot, sinon toutes mes captures auraient été signées « prenom ».
+- J'avais dit « c bon » alors qu'api.php était encore la version de l'exercice 2 : j'ai recollé le fichier de l'exercice 4 et enregistré.
+- J'ai sauté le fichier de l'exercice 3 : celui de l'exercice 4 le contient, et son test 201 aurait créé une capture avec l'image de démonstration.
+- L'assistant n'a pas lancé le test 7 en ligne avec ma vraie clé : je l'ai lancé moi-même, une seule fois (les refus se testent en local). L'envoi FTP aussi, avec mon mot de passe ; la copie d'identifiants.php sur mon Bureau est supprimée.
+- SECURITE.md : deux numéros de ligne faux (position et nom du fichier), corrigés. Le point 2 reste décoché jusqu'à AMM 19 (la clé dans le .env de l'application). Le point 10 est coché, mais l'adresse en http répond aussi, sans redirection vers https.
+
+### Ce que je ne sais pas encore expliquer
+
+- Pourquoi la clé du modèle (remplacez-par-votre-phrase-secrete) est refusée même quand on l'envoie exactement.
+- Pourquoi la catégorie est vérifiée par une liste blanche (in_array) plutôt qu'en interdisant des valeurs.
+- Pourquoi une capture sans position est acceptée, mais pas une latitude de 99.
+- Pourquoi on lit le type de la photo avec finfo au lieu de croire « data:image/jpeg ».
