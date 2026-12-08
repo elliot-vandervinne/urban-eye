@@ -23,6 +23,7 @@ export const categories = {
   enseignes: { label: 'Enseignes', couleur: '#2F6BFF', encre: '#FFFFFF', forme: 'carre' },
   graff: { label: 'Graff', couleur: '#FF4FA3', encre: '#111216', forme: 'rond' },
   wtf: { label: 'WTF', couleur: '#B8FF3C', encre: '#111216', forme: 'carre' },
+  pochoirs: { label: 'Pochoir', couleur: '#e3b1b1', encre: '#3b3b3b', forme: 'rond'},
 };
 
 // ==========================================

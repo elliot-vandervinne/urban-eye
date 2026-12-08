@@ -122,9 +122,9 @@ if ($methode === 'POST') {
     if ($titre === '' || mb_strlen($titre) > 200) {
         repondre(array('erreur' => 'titre : obligatoire, 200 caractères au plus'), 422);
     }
-    // Une liste blanche : seules ces quatre valeurs entrent dans la base
-    if (!in_array($categorie, array('stickers', 'enseignes', 'graff', 'wtf'), true)) {
-        repondre(array('erreur' => 'categorie : stickers, enseignes, graff ou wtf'), 422);
+    // Une liste blanche : seules ces cinq valeurs entrent dans la base
+    if (!in_array($categorie, array('stickers', 'enseignes', 'graff', 'wtf', 'pochoirs'), true)) {
+        repondre(array('erreur' => 'categorie : stickers, enseignes, graff, wtf ou pochoirs'), 422);
     }
     if (mb_strlen($lieu) > 200) {
         repondre(array('erreur' => 'lieu : 200 caractères au plus'), 422);
