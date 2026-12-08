@@ -30,10 +30,11 @@ export default function NouvelleCapture() {
   // Le formulaire : chaque champ a son état, et le champ affiche cet état
   const [titre, setTitre] = useState('');
   const [categorie, setCategorie] = useState(null);
+  const [forme, setForme] = useState(null);
   const [lieu, setLieu] = useState('');
 
   // Peut-on envoyer ? Un titre, une catégorie, et la position n'est plus en recherche
-  const complet = titre.trim() !== '' && categorie !== null && etatPosition !== 'recherche';
+  const complet = titre.trim() !== '' && categorie !== null && forme !== null && etatPosition !== 'recherche';
 
   // Où en est l'envoi : 'attente', 'envoi' ou 'erreur' ; et le message d'erreur
   const [etatEnvoi, setEtatEnvoi] = useState('attente');
@@ -70,7 +71,7 @@ export default function NouvelleCapture() {
   const envoyer = async () => {
     setEtatEnvoi('envoi');
     try {
-      await envoyerCapture({ titre: titre.trim(), categorie, lieu: lieu.trim(), photo, position });
+      await envoyerCapture({ titre: titre.trim(), categorie, forme, lieu: lieu.trim(), photo, position });
       router.back();
     } catch (erreur) {
       console.log('Envoi :', erreur.message);
@@ -207,7 +208,21 @@ export default function NouvelleCapture() {
             );
           })}
         </View>
-
+        <Text style={styles.etiquette}>Forme</Text>
+        <View style={styles.categories}>
+          {['rond', 'ovale', 'rectangle', 'libre'].map(cle => {
+            const choisie = cle === forme;
+            return (
+              <Pressable
+                key={cle}
+                onPress={() => setForme(cle)}
+                style={[styles.categorie, choisie && { backgroundColor: couleurs.accent, borderColor: couleurs.accent }]}
+              >
+                <Text style={[styles.texteCategorie, choisie && { color: couleurs.surface }]}>{cle}</Text>
+              </Pressable>
+            );
+          })}
+        </View>
         <Text style={styles.etiquette}>Lieu (facultatif)</Text>
         <TextInput
           value={lieu}

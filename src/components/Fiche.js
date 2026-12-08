@@ -16,6 +16,7 @@ const Fiche = ({ capture }) => {
         <Text style={styles.infos}>{capture.lieu}</Text>
         <Text style={styles.infos}>{capture.date}</Text>
         <Text style={styles.infos}>Par {capture.auteur}</Text>
+        <Text style={styles.infos}>Forme : {capture.forme}</Text>
       </View>
     </ScrollView>
   );
