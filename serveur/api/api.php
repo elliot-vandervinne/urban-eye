@@ -116,6 +116,7 @@ if ($methode === 'POST') {
     // 3c. Les champs : rien de ce qui arrive n'est cru sur parole
     $titre     = champ($corps, 'titre');
     $categorie = champ($corps, 'categorie');
+    $forme     = champ($corps, 'forme');
     $lieu      = champ($corps, 'lieu');
     $lat       = isset($corps['lat']) ? $corps['lat'] : null;
     $lng       = isset($corps['lng']) ? $corps['lng'] : null;
@@ -126,6 +127,9 @@ if ($methode === 'POST') {
     // Une liste blanche : seules ces cinq valeurs entrent dans la base
     if (!in_array($categorie, array('stickers', 'enseignes', 'graff', 'wtf', 'pochoirs'), true)) {
         repondre(array('erreur' => 'categorie : stickers, enseignes, graff, wtf ou pochoirs'), 422);
+    }
+    if (!in_array($forme, array('rond', 'ovale', 'rectangle', 'libre'), true)) {
+        repondre(array('erreur' => 'forme : rond, ovale, rectangle ou libre'), 422);
     }
     if (mb_strlen($lieu) > 200) {
         repondre(array('erreur' => 'lieu : 200 caractères au plus'), 422);
@@ -177,13 +181,14 @@ if ($methode === 'POST') {
     // 3e. La ligne, par une requête préparée. La date est celle du jour, l'auteur celui de identifiants.php.
     try {
         $requete = $pdo->prepare(
-            'INSERT INTO captures (titre, lieu, prise_le, categorie, image, lat, lng, auteur)
-             VALUES (:titre, :lieu, CURDATE(), :categorie, :image, :lat, :lng, :auteur)'
+            'INSERT INTO captures (titre, lieu, prise_le, categorie, forme, image, lat, lng, auteur)
+             VALUES (:titre, :lieu, CURDATE(), :categorie, :forme, :image, :lat, :lng, :auteur)'
         );
         $requete->execute(array(
             'titre'     => $titre,
             'lieu'      => $lieu,
             'categorie' => $categorie,
+            'forme'     => $forme,
             'image'     => $image,
             'lat'       => $lat,
             'lng'       => $lng,
