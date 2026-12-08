@@ -232,8 +232,8 @@ if ($categorie !== '') {
     $valeurs['categorie'] = $categorie;
 }
 
-// Les plus récentes d'abord
-$requete = $pdo->prepare("SELECT $colonnes FROM captures $condition ORDER BY prise_le DESC, id DESC");
+// Par titre, de A à Z
+$requete = $pdo->prepare("SELECT $colonnes FROM captures $condition ORDER BY titre ASC, id DESC");
 $requete->execute($valeurs);
 
 $captures = array();
