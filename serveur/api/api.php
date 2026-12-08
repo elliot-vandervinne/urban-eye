@@ -67,6 +67,7 @@ function mettre_en_forme($ligne, $photos)
         // '2026-11-04' dans la base, '04/11/2026' dans l'application
         'date'      => date('d/m/Y', strtotime($ligne['prise_le'])),
         'categorie' => $ligne['categorie'],
+        'forme'     => $ligne['forme'],
         'image'     => $photos . $ligne['image'],
         'lat'       => $ligne['lat'] === null ? null : (float) $ligne['lat'],
         'lng'       => $ligne['lng'] === null ? null : (float) $ligne['lng'],
@@ -74,7 +75,7 @@ function mettre_en_forme($ligne, $photos)
     );
 }
 
-$colonnes = 'id, titre, lieu, prise_le, categorie, image, lat, lng, auteur';
+$colonnes = 'id, titre, lieu, prise_le, categorie, forme, image, lat, lng, auteur';
 
 // Vérifie la clé envoyée dans l'en-tête X-Cle. Sans elle, ou fausse : 401, et rien d'autre ne se passe.
 // hash_equals compare en temps constant : la durée de la réponse ne trahit pas les premières lettres justes.
