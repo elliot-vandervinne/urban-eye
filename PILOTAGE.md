@@ -217,3 +217,43 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 - Pourquoi useEffect avec [] ne recharge pas la grille au retour, et useFocusEffect oui.
 - Pourquoi useCallback est obligatoire autour de la fonction de useFocusEffect.
 - Pourquoi la clé n'est pas un vrai secret, même dans .env (le préfixe EXPO_PUBLIC_).
+
+
+## Mardi 8 décembre 2026 - Ma fiche personnelle : pochoirs, tri par titre, champ forme
+
+### Ce que mon application fait de plus qu'au début de la séance
+
+- Une cinquième catégorie, pochoirs (fond #e3b1b1, encre #3b3b3b : contraste d'environ 6 pour 1), dans theme.js. Elle apparaît seule dans les filtres et dans le formulaire d'envoi, qui lisent tous les deux la liste des catégories dans theme.js.
+- Mon serveur accepte pochoirs et refuse la catégorie d'un autre étudiant (affiches : 422), en local et en ligne.
+- La liste arrive triée par titre, de A à Z : ORDER BY titre ASC, id DESC (id départage deux captures au même titre).
+- Un champ forme (rond, ovale, rectangle, libre) :
+  - une colonne forme, VARCHAR(10), libre par défaut, dans ma base locale et en ligne ;
+  - l'API la renvoie dans chaque capture ($colonnes et mettre_en_forme) ;
+  - le serveur la lit, la refuse si elle est absente ou hors de la liste (422) et l'enregistre par la requête préparée (:forme) ;
+  - l'écran d'envoi la fait choisir (quatre boutons sous les catégories ; « Envoyer » reste grisé sans forme) et api.js l'envoie ;
+  - la fiche affiche « Forme : … ».
+- Mon serveur en ligne se met à jour depuis mon île myDevBoard (ile envoyer), sans jamais envoyer identifiants.php, photos/, base/ ni supabase/.
+
+### Ce que j'ai demandé à l'assistant
+
+(Le but que je lui ai donné, pas le texte mot pour mot.)
+
+- De relire la page « Urban Eye : ce qui est attendu » et la consigne de remise, et de vérifier qu'aucun secret n'est dans l'historique de mon dépôt.
+- De préparer cle.txt (adresse du dépôt et clé, hors du dépôt) pour le devoir Teams, sans afficher la clé.
+- De me guider contrainte par contrainte. J'ai tapé les modifications moi-même. Pour les boutons de forme, il m'a donné le bloc des catégories adapté, avec deux trous que j'ai remplis (forme et setForme) ; il a ensuite réaligné ce bloc.
+- De tester chaque étape en local, puis en ligne, de mettre le serveur en ligne et de commiter.
+
+### Ce que j'ai corrigé ou refusé, et pourquoi
+
+- theme.js : j'avais écrit porchoir au lieu de pochoirs, la valeur exacte de ma fiche, et forme: rond sans guillemets. L'application aurait planté au démarrage (« rond is not defined »).
+- J'ai modifié la copie du serveur dans le dépôt au lieu de celle de XAMPP. Depuis, je modifie toujours serveur/api/api.php, et il est recopié dans XAMPP avant chaque test.
+- Le tri : j'ai d'abord répondu DESC, qui trie de Z à A. De A à Z, c'est ASC.
+- La liste blanche des formes : j'avais mis rond, carré, triangle, en confondant avec les pastilles de theme.js. Corrigé en rond, ovale, rectangle, libre.
+- La colonne forme a été ajoutée en ligne AVANT d'envoyer le nouvel api.php : sinon la liste en ligne serait tombée en panne.
+- La capture de test créée en local (201, forme ovale) a été supprimée juste après, avec sa photo.
+
+### Ce que je ne sais pas encore expliquer
+
+- Pourquoi le ...c de traduire, dans api.js, suffit à faire arriver forme jusqu'à la fiche.
+- Ce que fait .map dans le bloc des boutons, et pourquoi chaque bouton a besoin d'une key.
+- Pourquoi ajouter une colonne avec une valeur par défaut ne casse pas l'ancien api.php.
