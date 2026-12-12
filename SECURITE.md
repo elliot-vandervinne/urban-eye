@@ -19,3 +19,9 @@ ou une commande et la réponse obtenue. Un point coché sans preuve ne compte pa
 | 8 | Le dossier des photos n'exécute rien | [x] | `photos/.htaccess` ; un `.php` déposé dans `photos/` en local : 403 ; `curl` sur `photos/` en ligne : 403 |
 | 9 | Une erreur en ligne ne montre ni message de la base, ni chemin de fichier | [x] | `connexion.php`, ligne 24 (« Base de données injoignable »), le détail seulement en local (lignes 31-33) ; `api.php`, ligne 191 (message sans détail si l'INSERT échoue) |
 | 10 | Tout passe en https | [x] | `src/api.js`, ligne 9 : `BASE` en https ; mais l'adresse en `http://` répond aussi 200, sans redirection |
+
+## La clé dans le build installé
+
+La clé d'écriture n'est pas dans le dépôt, mais elle est dans l'application installée. Expo copie toute variable qui commence par `EXPO_PUBLIC_` dans le code du build : c'est pour cela que `.easignore` laisse passer `.env`, sinon l'application n'aurait pas la clé et ne pourrait pas envoyer de capture. Quelqu'un qui démonte le fichier .aab peut donc lire la clé et envoyer des captures à mon serveur.
+
+Ce que j'en pense : c'est acceptable ici. C'est un projet d'école, installé seulement par le test interne de Google Play, et le serveur contrôle tout ce qui entre (points 4 à 8). Dans une vraie application publique, il faudrait des comptes : chaque personne se connecte, et le serveur vérifie qui écrit, au lieu d'une clé partagée cachée dans l'application.

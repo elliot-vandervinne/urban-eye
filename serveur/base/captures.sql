@@ -16,7 +16,8 @@ CREATE TABLE captures (
     titre      VARCHAR(200) NOT NULL,
     lieu       VARCHAR(200) NOT NULL,
     prise_le   DATE         NOT NULL,              -- le jour de la photo
-    categorie  VARCHAR(20)  NOT NULL,              -- stickers, enseignes, graff ou wtf
+    categorie  VARCHAR(20)  NOT NULL,              -- stickers, enseignes, graff, wtf ou pochoirs
+    forme      VARCHAR(10)  NOT NULL DEFAULT 'libre', -- rond, ovale, rectangle ou libre
     image      VARCHAR(200) NOT NULL,              -- le nom du fichier, dans le dossier photos/
     lat        DECIMAL(9,6) NULL,                  -- la position : arrive au jalon 4
     lng        DECIMAL(9,6) NULL,
