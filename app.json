@@ -27,26 +27,28 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-"plugins": [
-  "expo-router",
-  "expo-status-bar",
-  [
-    "expo-camera",
-    {
-      "cameraPermission": "Urban Eye utilise l'appareil photo pour photographier ce que vous repérez en ville.",
-      "microphonePermission": false,
-      "recordAudioAndroid": false
-    }
-  ],
-  [
-    "expo-location",
-    {
-      "locationWhenInUsePermission": "Urban Eye note la position de chaque capture pour la placer sur la carte.",
-      "locationAlwaysAndWhenInUsePermission": false,
-      "locationAlwaysPermission": false
-    }
-  ]
-],
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Urban Eye utilise l'appareil photo pour photographier ce que vous repérez en ville.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Urban Eye note la position de chaque capture pour la placer sur la carte.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false
+        }
+      ],
+      "expo-font",
+      "expo-splash-screen"
+    ],
     "extra": {
       "eas": {
         "projectId": "d8449b64-9f85-44d3-8fed-b8212c9921e0"

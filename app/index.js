@@ -99,9 +99,9 @@ export default function Grille() {
     <Text style={styles.textePlus}>+</Text>
   </Pressable>
 </Link>
-        <StatusBar style="dark" />
+        <StatusBar style="light" />
       </SafeAreaView>
-    </SafeAreaProvider>
+          </SafeAreaProvider>
   );
 }
 

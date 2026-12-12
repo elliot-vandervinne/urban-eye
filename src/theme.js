@@ -6,11 +6,11 @@
 // LES COULEURS
 // ==========================================
 export const couleurs = {
-  fond: '#F4F1EA',      // le fond de l'écran
-  surface: '#FFFFFF',   // le fond d'une carte
-  texte: '#111216',     // le texte principal
-  texteDoux: '#6B6B6B', // le texte secondaire : le lieu, la date
-  accent: '#FF4F1F',    // la couleur de la marque : le filtre choisi, les détails
+  fond: '#171717',      // le fond de l'écran
+  surface: '#1d1d1c',   // le fond d'une carte
+  texte: '#f1ead8',     // le texte principal
+  texteDoux: '#8a8478', // le texte secondaire : le lieu, la date
+  accent: '#f1ead8',    // la couleur de la marque : le filtre choisi, les détails
 };
 
 // ==========================================
@@ -19,11 +19,11 @@ export const couleurs = {
 // forme : 'rond' ou 'carre'
 // ==========================================
 export const categories = {
-  stickers: { label: 'Stickers', couleur: '#FFD23F', encre: '#111216', forme: 'rond' },
-  enseignes: { label: 'Enseignes', couleur: '#2F6BFF', encre: '#FFFFFF', forme: 'carre' },
-  graff: { label: 'Graff', couleur: '#FF4FA3', encre: '#111216', forme: 'rond' },
-  wtf: { label: 'WTF', couleur: '#B8FF3C', encre: '#111216', forme: 'carre' },
-  pochoirs: { label: 'Pochoir', couleur: '#e3b1b1', encre: '#3b3b3b', forme: 'rond'},
+  stickers: { label: 'Stickers', couleur: '#ff4d9d', encre: '#111111', forme: 'rond' },
+  enseignes: { label: 'Enseignes', couleur: '#ffd000', encre: '#111111', forme: 'carre' },
+  graff: { label: 'Graff', couleur: '#2e5bff', encre: '#ffffff', forme: 'rond' },
+  wtf: { label: 'WTF', couleur: '#6dff3a', encre: '#111111', forme: 'carre' },
+  pochoirs: { label: 'Pochoirs', couleur: '#ff7a1a', encre: '#111111', forme: 'rond' },
 };
 
 // ==========================================
@@ -33,9 +33,9 @@ export const categories = {
 // chaque police, tel que useFonts() la charge.
 // ==========================================
 export const polices = {
-  titre: undefined,
-  texte: undefined,
-  texteGras: undefined,
+  titre: 'BricolageGrotesque_800ExtraBold',
+  texte: 'BricolageGrotesque_400Regular',
+  texteGras: 'SpaceMono_700Bold',
 };
 
 // ==========================================
