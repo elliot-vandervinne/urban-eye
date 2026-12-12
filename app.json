@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Urban Eye Elliot",
+    "name": "there.",
     "slug": "urban-eye-prof",
     "owner": "heff-3ti",
     "scheme": "urbaneye",
@@ -18,9 +18,8 @@
     "android": {
       "package": "be.heff.urbaneye.elliot",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#171717",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       }
     },
@@ -47,7 +46,14 @@
         }
       ],
       "expo-font",
-      "expo-splash-screen"
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 240,
+          "backgroundColor": "#171717"
+        }
+      ]
     ],
     "extra": {
       "eas": {
