@@ -257,3 +257,61 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 - Pourquoi le ...c de traduire, dans api.js, suffit à faire arriver forme jusqu'à la fiche.
 - Ce que fait .map dans le bloc des boutons, et pourquoi chaque bouton a besoin d'une key.
 - Pourquoi ajouter une colonne avec une valeur par défaut ne casse pas l'ancien api.php.
+
+## Samedi 12 décembre 2026 - Ma direction artistique, le build Android et la carte web (rattrapage des séances 20 et 21 d'AMM et de la séance 19 de NT)
+
+### Ce que mon projet fait à la fin de la séance
+
+- Mon dépôt GitHub est public : le professeur peut le lire sans invitation.
+- Ma direction artistique « there. », tirée de mon fichier Figma :
+  - theme.js reprend les variables du Figma : fond #171717, surface #1d1d1c, texte #f1ead8, texte doux #8a8478 ; stickers #ff4d9d, enseignes #ffd000, graff #2e5bff (encre blanche), wtf #6dff3a, et pochoirs #ff7a1a, qui remplace le rose pâle du 8 décembre ;
+  - deux polices, Bricolage Grotesque (titres en ExtraBold, texte en Regular) et Space Mono Bold (étiquettes), chargées par useFonts dans app/_layout.js : l'écran de démarrage reste affiché tant qu'elles ne sont pas prêtes ;
+  - le logo « there. » en image dans l'en-tête (EnTete.js), à la place du nom écrit ;
+  - l'icône, l'icône adaptative Android (avant-plan et version monochrome sur fond #171717), l'écran de démarrage et le favicon viennent du symbole de ma charte ; l'application s'appelle « there ».
+- Mon application est installée sur mon téléphone Android sans Expo Go : version 3 (1.0.0), construite par EAS, déposée dans la Play Console et publiée en test interne. Le lien de test est dans REMISE.md.
+- Le test de l'application installée (exercice 6 de la séance 21) : icône, nom et écran de démarrage à moi, grille avec mes polices, fiche avec photo, texte et date, demande de l'appareil photo puis de la position avec mes phrases, et en mode avion un message sans plantage. Tout est bon.
+- La carte web, en ligne à https://elliot.techniques-graphiques.be/carte/ :
+  - Leaflet 1.9.4, chargé avec ses empreintes integrity ;
+  - un fond OpenStreetMap assombri par un filtre CSS, pour aller avec ma DA ;
+  - un repère par capture, avec la couleur et la forme (rond ou carré) de sa catégorie, pochoirs compris ;
+  - une bulle par repère : vignette, titre, catégorie, lieu, date ;
+  - les captures sans position sont écartées avec un message (« 2 capture(s) sans position ») et la carte se cadre seule sur les repères.
+- La base en ligne est propre : j'ai supprimé les 4 captures de test (Pc, Pc2, Pc3, Mon premier envoi) et leurs photos. Il reste 10 captures, dont 8 avec une position.
+- REMISE.md est rempli : backend, carte web, build.
+- Pas encore de vraie capture de pochoirs : je les fais depuis l'application installée avant la remise.
+
+### Ce que j'ai demandé à l'assistant
+
+(Le but que je lui ai donné, pas le texte mot pour mot.)
+
+- De faire le point sur ce qui restait à partir des pages de conduite d'AMM et de NT, et de me dire s'il valait mieux inviter le professeur ou rendre le dépôt public.
+- De me guider exercice par exercice pour la DA à partir de mon Figma, en me disant quoi mettre et où. J'ai tapé moi-même theme.js, _layout.js, EnTete.js et app.json.
+- D'exporter le logo du Figma et de fabriquer les images de l'application (icône, icône adaptative, monochrome, écran de démarrage, favicon). Il les a générées par un script, qui retire aussi le fond #171717 que Figma met dans ses exports.
+- De lancer npx expo lint : il a créé eslint.config.js.
+- De lire le journal du build qui avait échoué et de m'en expliquer la cause.
+- De me guider pour les exercices 1 à 4 de la carte et de vérifier les empreintes integrity de Leaflet.
+- Dans la Play Console : d'écrire la note de version, de publier la version en test interne, de récupérer le lien de test, puis de trouver pourquoi mon téléphone ne trouvait pas l'application.
+- De mettre la carte en ligne avec mon île (essai à blanc d'abord, puis envoi), de vérifier l'API et la carte en ligne, et de relire REMISE.md.
+
+### Ce que j'ai corrigé ou refusé, et pourquoi
+
+- Le texte doux du Figma (#7d786d) n'a qu'un contraste de 4,08 pour 1 sur mon fond, sous le minimum de 4,5. Je l'ai remplacé par #8a8478 : 4,83 sur le fond et 4,54 sur la surface. Sur le bleu du graff, l'encre est blanche (5,18 pour 1) et non noire.
+- « Text strings must be rendered within a <Text> » : j'avais laissé </SafeAreaView> sur la même ligne que <StatusBar />, avec des espaces entre les deux, et ces espaces devenaient du texte. Je l'ai remis sur sa propre ligne.
+- Dans _layout.js, j'avais remplacé la mauvaise ligne en recopiant le code du cours : le fichier importait la police Inter, qui n'est pas installée, et plus le thème. Corrigé.
+- Dans app.json, en remplaçant le bloc expo-splash-screen, j'avais effacé la fin des plugins et tout le bloc extra, avec le projectId. Le JSON était invalide et le build n'aurait plus été lié au projet de la classe. L'assistant l'a réparé et a remis le projectId.
+- J'avais collé deux fois la commande eas build : « Flag --platform can only be specified once ». Relancée une seule fois.
+- Le premier build a échoué dans Gradle : le nom de l'application « there. » devient le nom du projet Android, qui ne peut pas finir par un point. L'application s'appelle maintenant « there » ; le logo garde son point.
+- Carte : plusieurs fois, mes fichiers n'étaient pas enregistrés dans VS Code (balises Leaflet sans integrity, une ligne L.marker en trop avant afficher) et le navigateur montrait l'ancienne version.
+- Carte : j'avais mis la couleur d'encre sur .bulle__lieu au lieu de .pastille, parce que l'assistant m'avait donné un mauvais numéro de ligne. Corrigé.
+- Le Play Store disait « Élément introuvable » : mon téléphone utilisait un autre compte Google que celui que le professeur a invité. J'ai accepté l'invitation avec le bon compte, puis j'ai cliqué sur Installer depuis le PC en choisissant mon téléphone.
+- La mise en ligne de la carte : j'ai exclu le dossier exemple du kit, inutile en ligne. Le premier envoi a été refusé (erreur 550) parce que le dossier /carte n'existait pas sur le serveur : je l'ai créé.
+- Les captures de test ont été supprimées avant la remise : Pc et Pc2 contenaient ma vraie position.
+- J'avais nommé Remise.md : renommé en REMISE.md, le nom exact attendu.
+- Reste à corriger : npx expo lint signale 6 apostrophes droites dans le texte de nouvelle.js.
+
+### Ce que je ne sais pas encore expliquer
+
+- Pourquoi SplashScreen.preventAutoHideAsync() est appelé en dehors du composant, et ce qui se passe si une police ne se charge pas.
+- Comment le filtre invert(1) hue-rotate(180deg) assombrit les tuiles sans changer les couleurs de mes repères.
+- Ce que vérifie exactement l'attribut integrity sur les fichiers de Leaflet, et ce qui arrive si le fichier change.
+- Pourquoi fitBounds a besoin d'un featureGroup pour cadrer tous les repères.

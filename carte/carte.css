@@ -1,0 +1,136 @@
+/* Urban Eye : la carte. Les couleurs viennent de src/theme.js de l'application. */
+:root {
+    --fond: #171717;
+    --surface: #1d1d1c;
+    --texte: #f1ead8;
+    --texte-doux: #8a8478;
+    --accent: #f1ead8;
+    --stickers: #ff4d9d;
+    --enseignes: #ffd000;
+    --graff: #2e5bff;
+    --wtf: #6dff3a;
+    --pochoirs: #ff7a1a;
+    --encre: #111111;
+    --encre-graff: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+}
+
+.entete {
+    padding: 1rem 1.25rem;
+    border-bottom: 4px solid var(--accent);
+}
+
+.entete__titre {
+    margin: 0;
+    font-size: 1.75rem;
+    letter-spacing: -0.02em;
+}
+
+.entete__sous-titre {
+    margin: 0.25rem 0 0;
+    color: var(--texte-doux);
+}
+
+/* Exercice 1 : la hauteur de la carte, ici */
+.carte {
+    height: 80vh;
+    min-height: 320px;
+}
+.message {
+    margin: 0;
+    padding: 0.5rem 1.25rem;
+}
+
+.message:empty {
+    display: none;
+}
+
+/* La bulle d'une capture */
+.bulle {
+    margin: 0;
+    width: 160px;
+}
+
+.bulle__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.bulle__legende {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+}
+
+.bulle__titre {
+    font-size: 1rem;
+    line-height: 1.2;
+}
+
+.bulle__lieu {
+    color: var(--texte-doux);
+}
+
+/* La pastille de la catégorie, comme dans l'application */
+.pastille {
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--couleur, var(--fond));
+    color: var(--encre);
+        font-size: 0.75rem;
+    font-weight: 700;
+}
+
+/* Le fond de carte en sombre : le filtre touche les tuiles, pas les repères ni les bulles */
+.leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9);
+}
+
+/* Les repères : un rond ou un carré, à la couleur de sa catégorie (forme : celle de theme.js) */
+.repere {
+    background: var(--couleur, var(--accent));
+    border: 2px solid var(--texte);
+    border-radius: 50%;
+    box-shadow: 0 2px 6px rgb(0 0 0 / 0.35);
+}
+
+.repere--stickers { --couleur: var(--stickers); }
+.repere--enseignes { --couleur: var(--enseignes); border-radius: 4px; }
+.repere--graff { --couleur: var(--graff); }
+.repere--wtf { --couleur: var(--wtf); border-radius: 4px; }
+.repere--pochoirs { --couleur: var(--pochoirs); }
+
+/* Au clavier (Tab), on voit quel repère a le focus */
+.repere:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Les pastilles des bulles : les mêmes couleurs et formes */
+.pastille--stickers { --couleur: var(--stickers); }
+.pastille--enseignes { --couleur: var(--enseignes); color: var(--surface); border-radius: 4px; }
+.pastille--graff { --couleur: var(--graff); color: var(--encre-graff); }
+.pastille--wtf { --couleur: var(--wtf); border-radius: 4px; }
+.pastille--pochoirs { --couleur: var(--pochoirs); }
+
+
+/* Les bulles aux couleurs de l'application : le lieu reste lisible (4,5:1) */
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+    background: var(--surface);
+    color: var(--texte);
+}
