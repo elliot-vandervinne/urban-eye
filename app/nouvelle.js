@@ -98,19 +98,19 @@ export default function NouvelleCapture() {
   if (!permission.granted) {
     return (
       <View style={[styles.ecran, styles.centre]}>
-        <Text style={styles.titre}>L'appareil photo</Text>
+        <Text style={styles.titre}>L’appareil photo</Text>
         <Text style={styles.message}>
-          Urban Eye a besoin de l'appareil photo pour photographier ce que vous repérez en ville.
+          Urban Eye a besoin de l’appareil photo pour photographier ce que vous repérez en ville.
         </Text>
         {permission.canAskAgain ? (
           // 2a. Le téléphone peut encore poser la question
           <Pressable onPress={demander} style={styles.bouton}>
-            <Text style={styles.texteBouton}>Autoriser l'appareil photo</Text>
+            <Text style={styles.texteBouton}>Autoriser l’appareil photo</Text>
           </Pressable>
         ) : (
           // 2b. Refusé pour de bon : seul l'utilisateur peut revenir en arrière, dans les réglages
           <>
-            <Text style={styles.message}>Vous l'avez refusé : autorisez-le dans les réglages du téléphone.</Text>
+            <Text style={styles.message}>Vous l’avez refusé : autorisez-le dans les réglages du téléphone.</Text>
             <Pressable onPress={() => Linking.openSettings()} style={styles.bouton}>
               <Text style={styles.texteBouton}>Ouvrir les réglages</Text>
             </Pressable>
@@ -165,7 +165,7 @@ export default function NouvelleCapture() {
         )}
         {etatPosition === 'refusee' && (
           <>
-            <Text style={styles.message}>Position non relevée : vous avez refusé l'accès à la position.</Text>
+            <Text style={styles.message}>Position non relevée : vous avez refusé l’accès à la position.</Text>
             <Pressable onPress={() => Linking.openSettings()} style={styles.boutonDiscret}>
               <Text style={styles.texteDiscret}>Ouvrir les réglages</Text>
             </Pressable>
@@ -235,7 +235,7 @@ export default function NouvelleCapture() {
       </View>
 
       {etatEnvoi === 'erreur' && (
-        <Text style={styles.erreur}>La capture n'est pas partie : {message}</Text>
+        <Text style={styles.erreur}>La capture n’est pas partie : {message}</Text>
       )}
 
       {/* Désactivé pendant l'envoi : deux touchers ne font pas deux captures */}
