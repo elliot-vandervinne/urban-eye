@@ -32,7 +32,7 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "Urban Eye utilise l'appareil photo pour photographier ce que vous repérez en ville.",
+          "cameraPermission": "there photographie ce que vous repérez dans la rue : la photo part sur mon serveur et s'affiche dans la grille et sur la carte web.",
           "microphonePermission": false,
           "recordAudioAndroid": false
         }
@@ -40,7 +40,7 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "Urban Eye note la position de chaque capture pour la placer sur la carte.",
+          "locationWhenInUsePermission": "there enregistre l'endroit de chaque photo pour y placer un repère sur la carte web, visible par tous.",
           "locationAlwaysAndWhenInUsePermission": false,
           "locationAlwaysPermission": false
         }

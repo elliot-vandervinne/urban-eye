@@ -14,7 +14,7 @@ export const couleurs = {
 };
 
 // ==========================================
-// LES QUATRE CATÉGORIES
+// LES CINQ CATÉGORIES
 // couleur : le fond de la pastille ; encre : son texte ;
 // forme : 'rond' ou 'carre'
 // ==========================================
@@ -28,9 +28,7 @@ export const categories = {
 
 // ==========================================
 // LES POLICES
-// Vides pour l'instant : le téléphone utilise sa police système.
-// Elles arrivent avec votre direction artistique : le nom exact de
-// chaque police, tel que useFonts() la charge.
+// Les polices de ma DA, chargées par useFonts dans _layout.js.
 // ==========================================
 export const polices = {
   titre: 'BricolageGrotesque_800ExtraBold',

@@ -100,7 +100,7 @@ export default function NouvelleCapture() {
       <View style={[styles.ecran, styles.centre]}>
         <Text style={styles.titre}>L’appareil photo</Text>
         <Text style={styles.message}>
-          Urban Eye a besoin de l’appareil photo pour photographier ce que vous repérez en ville.
+          Chaque capture de there commence par une photo, publiée ensuite dans la grille et sur la carte web.
         </Text>
         {permission.canAskAgain ? (
           // 2a. Le téléphone peut encore poser la question
