@@ -315,3 +315,47 @@ Une entrée par séance. Quelques lignes par rubrique : des faits, pas des phras
 - Comment le filtre invert(1) hue-rotate(180deg) assombrit les tuiles sans changer les couleurs de mes repères.
 - Ce que vérifie exactement l'attribut integrity sur les fichiers de Leaflet, et ce qui arrive si le fichier change.
 - Pourquoi fitBounds a besoin d'un featureGroup pour cadrer tous les repères.
+
+## Dimanche 13 décembre 2026 - Avant la remise (rattrapage de la séance 20 de NT)
+
+### Ce que mon dépôt contient à la fin de la séance
+
+- Une vérification complète avant la remise, point par point, avec la page des attendus et les séances 20 de NT et 18 d'AMM :
+  - le dépôt est public, main est à jour sur GitHub, et REMISE.md, PILOTAGE.md, CLAUDE.md et SECURITE.md s'ouvrent sans être connecté ;
+  - aucune clé ni aucun mot de passe dans le dépôt, ni dans son historique ;
+  - un clone propre depuis GitHub, puis npm ci et un export Android et web : sans erreur. npx expo lint : 0 erreur ; npx expo-doctor : 20/20 ;
+  - le serveur en ligne : la liste répond 200 en JSON, 10 captures triées par titre de A à Z ; ?id=99999 répond 404 en JSON, ?id=abc 400 ; toutes les images s'ouvrent ;
+  - les demandes fausses sont refusées : sans clé 401, sans titre 422, catégorie affiches 422, forme carre 422, un fichier PHP déguisé en JPEG 415. Il y a toujours 10 captures après les tests : rien n'a été créé ;
+  - la carte en ligne est identique à celle du dépôt.
+- Mes phrases d'autorisation, avec le nom there : dans app.json pour l'appareil photo et la position, et sur l'écran de nouvelle.js avant la demande de l'appareil photo. Elles disent où part la photo et que la carte web est publique.
+- theme.js : les commentaires sont à jour (cinq catégories, les polices de ma DA).
+- Les 6 apostrophes droites de nouvelle.js signalées par le lint sont corrigées (le 12 décembre au soir).
+- Ce qui manque, la catégorie pochoirs :
+  - fait : sa couleur et son libellé dans theme.js, son étiquette dans les filtres, le serveur qui accepte pochoirs et refuse les catégories des autres (affiches : 422), la carte qui la connaît ;
+  - manque : aucune capture de pochoirs dans la base, alors qu'il en faut au moins 2. Je n'ai pas pu aller photographier de vrais pochoirs avant la remise, et je n'ai pas voulu en inventer.
+- Les captures 9 et 10 n'ont pas de position : la carte les écarte et l'annonce.
+- Un build version 4 (build fadcda00, commit 3048051), avec mes phrases, publié en test interne dans la Play Console.
+
+### Ce que j'ai demandé à l'assistant
+
+- De vérifier tout ce qui est attendu, point par point, avec les pages du cours, et de me dire ce qui manque.
+- De tester mon serveur en ligne avec des demandes fausses, sans rien créer. Il a lu la clé dans .env sans l'afficher.
+- De vérifier que le projet s'installe sur une autre machine que la mienne : un clone propre depuis GitHub.
+- Un plan, étape par étape, jusqu'à la remise.
+- De me proposer des phrases d'autorisation : il m'en a proposé deux par endroit. J'ai choisi les miennes et je les ai tapées.
+- De vérifier, dans la liste des builds EAS, lequel était le mien.
+- D'écrire cette entrée à partir de ce que nous avons fait. Je l'ai relue.
+
+### Ce que j'ai corrigé ou refusé, et pourquoi
+
+- Mes phrases d'autorisation étaient encore celles du cours, mot pour mot, avec « Urban Eye » alors que mon application s'appelle there. L'entrée du 12 décembre dit « avec mes phrases » : c'était faux. J'avais d'abord seulement remplacé « Urban Eye » par « there » ; l'assistant m'a fait remarquer que la phrase restait celle du prof, et je les ai réécrites.
+- Dans nouvelle.js, j'avais laissé </Text> au bout de la ligne de ma phrase, après 8 espaces. En JSX, ces espaces restent dans le texte, et la phrase centrée se décale. C'est le même piège que le 12 décembre. Remis sur sa propre ligne.
+- Les commentaires de theme.js parlaient encore de « quatre catégories » et de polices « vides pour l'instant ».
+- Les pochoirs : l'assistant m'a proposé d'en fabriquer un en papier découpé et de l'envoyer sans position, pour ne pas publier mon adresse. J'ai choisi de ne pas le faire, et de l'écrire ici plutôt que d'envoyer de fausses captures.
+- Le projet EAS est partagé par toute la classe : le build le plus récent de la liste était celui d'une autre étudiante (package be.heff.urbaneye.maeli). J'ai déposé le mien, fadcda00, avec le package be.heff.urbaneye.elliot et la version 4.
+- cle.txt n'est pas dans .gitignore : je le crée hors du dossier du projet, pour qu'un git add . ne publie jamais ma clé.
+
+### Ce que je ne sais pas encore expliquer
+
+- Pourquoi, en JSX, les espaces avant </Text> restent dans le texte, alors que le retour à la ligne et les espaces du début de la ligne disparaissent.
+- Pourquoi, sur Android, la fenêtre d'autorisation n'affiche pas les phrases d'app.json, et où elles servent vraiment.
